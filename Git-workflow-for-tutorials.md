@@ -3,7 +3,7 @@ while staying up to date with any changes made to the `master` tutorial.
 
 #### Step 1: Creating a fork
 
-Fork the tutorial repository via the GitHub web user interface.
+Fork the tutorial repository via the GitHub web user interface to your account.
 
 For example, go to: https://github.com/geohackweek/datasharing
 and hit the top right 'Fork' button.
@@ -14,7 +14,6 @@ Clone the forked tutorial to your machine.
 In a terminal on your local environment:
 ```shell script
 $ git clone <git_url_from_your_fork>
-$ cd datasharing
 ```
 
 #### Step 3: Configure the local repository
