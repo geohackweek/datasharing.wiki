@@ -1,51 +1,72 @@
-Basic workflow to follow along with tutorials and save changes to your fork, while staying up to date with any changes made to the `master` tutorial.
+Basic workflow to follow along with tutorials and save changes to your fork, 
+while staying up to date with any changes made to the `master` tutorial.
 
-#### Step 1
+#### Step 1: Creating a fork
+
 Fork the tutorial repository via the GitHub web user interface.
 
 For example, go to: https://github.com/geohackweek/datasharing
 and hit the top right 'Fork' button.
 
-#### Step 2
+#### Step 2: Clone the fork
 Clone the forked tutorial to your machine.
 
-In a terminal:
-```shell
+In a terminal on your local environment:
+```shell script
 $ git clone <git_url_from_your_fork>
 $ cd datasharing
 ```
 
-#### Step 3
-Add the upstream master so we can stay up to date with any changes made to the main tutorial.
+#### Step 3: Configure the local repository
+As a one time step to your local repository, you need to set the `upstream`
+address to fetch changes from the `master` tutorial.
 
-```shell
+To add the `upstream` address, go back to a terminal:
+```shell script
+cd <path_to_your_repository>
 $ git remote add upstream https://github.com/geohackweek/datasharing.git
 ```
+The `upstream` parameter after `add` servers as a label to this repository.
+You could pick any name you want.
 
-#### Step 4
-Fetch and merge the latest changes from upstream master.
+To check that it is successfully added:
+```shell script
+$ git remote -v
+origin	git@github.com:geohackweek/datasharing.wiki.git (fetch)
+origin	git@github.com:geohackweek/datasharing.wiki.git (push)
+upstream  https://github.com/geohackweek/datasharing.git (fetch)
+upstream  https://github.com/geohackweek/datasharing.git (push)
+```
+The above example shows the `origin` of this repository pointing to the
+datasharing wiki address, while the `upstream` points to our URL from above.
 
-```shell
+### Routinely updating with changes from `upstream`
+
+Fetch and merge the latest changes from `upstream` master to your local
+current branch.
+
+```shell script
 $ git fetch upstream
 $ git merge upstream/master
 ```
 
-#### Step 5
-Checkout a branch to make changes and follow along with the tutorial.
+### Preventing merge conflicts
+A good practice for making your own changes to someone else's forked repository 
+is to create a branch and keep these separately.
 
-```shell
-$ git checkout -b branch_name  
+Creating a branch:
+```shell script
+$ git checkout -b <branch_name>  
 ```
 
-#### Step 6
-Follow along and make changes. Then commit your changes and push them up to your fork, under your branch.
+Now you can follow along the tutorial on your fork and makes notes or change
+example code.
 
-```shell
-$ git commit -am "Make changes"  
-$ git push origin branch_name  
+To push these changes back to your fork, do the usual commit and push:
+```shell script
+# Making some changes
+$ git add .
+$ git commit  
+$ git push origin <branch_name>  
 ```
-
 Now your fork will have your changes backed up to GitHub under your branch.
-
-If additional changes were made to the upstream master tutorial, you can checkout the master branch `$ git checkout master` and repeat step 4 to get the latest content, then checkout a new branch with a different name and follow along from there. 
-
