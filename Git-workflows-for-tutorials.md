@@ -40,17 +40,7 @@ upstream  https://github.com/geohackweek/datasharing.git (push)
 The above example shows the `origin` of this repository pointing to the
 datasharing wiki address, while the `upstream` points to our URL from above.
 
-### Routinely updating with changes from `upstream`
-
-Fetch and merge the latest changes from `upstream` master to your local
-current branch.
-
-```shell script
-$ git fetch upstream
-$ git merge upstream/master
-```
-
-### Preventing merge conflicts
+### Making changes to a forked repository
 A good practice for making your own changes to someone else's forked repository 
 is to create a branch and keep these separately.
 
@@ -70,3 +60,14 @@ $ git commit
 $ git push origin <branch_name>  
 ```
 Now your fork will have your changes backed up to GitHub under your branch.
+
+### Routinely updating with changes from `upstream`
+
+Fetch and merge the latest changes from `upstream` master to your local
+current branch.
+
+```shell script
+$ git checkout <branch_name>
+$ git fetch upstream
+$ git merge upstream/master
+```
